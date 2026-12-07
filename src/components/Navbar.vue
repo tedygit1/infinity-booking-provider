@@ -11,7 +11,7 @@
         </router-link>
       </div>
 
-      <!-- Desktop Navigation - ONLY 4 LINKS -->
+      <!-- Desktop Navigation -->
       <div class="desktop-nav">
         <ul class="nav-menu">
           <li>
@@ -85,9 +85,10 @@
     <!-- Mobile Menu Overlay -->
     <div v-if="mobileMenuOpen" class="mobile-overlay" @click="closeMobileMenu"></div>
 
-    <!-- Mobile Menu - Small sidebar from right -->
+    <!-- Mobile Menu Sidebar -->
     <div class="mobile-sidebar" :class="{ open: mobileMenuOpen }">
       <div class="sidebar-content">
+        
         <!-- Sidebar Header -->
         <div class="sidebar-header">
           <router-link to="/" class="mobile-logo" @click="closeMobileMenu">
@@ -101,7 +102,7 @@
           </button>
         </div>
 
-        <!-- Sidebar Navigation - ONLY 4 LINKS -->
+        <!-- Sidebar Navigation Links -->
         <div class="sidebar-nav">
           <router-link to="/" class="sidebar-link" :class="{ active: $route.path === '/' }" @click="closeMobileMenu">
             <span class="link-icon">🏠</span>
@@ -124,7 +125,7 @@
           </router-link>
         </div>
 
-        <!-- Sidebar Auth -->
+        <!-- Sidebar Auth (Pushed to the bottom) -->
         <div class="sidebar-auth">
           <div v-if="!isLoggedIn" class="sidebar-buttons">
             <router-link to="/login" class="sidebar-login-btn" @click="closeMobileMenu">
@@ -135,6 +136,7 @@
               </svg>
             </router-link>
           </div>
+          
           <div v-else class="sidebar-user">
             <div class="user-info">
               <div class="user-avatar-mobile">{{ userInitials }}</div>
@@ -159,6 +161,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </nav>
@@ -348,7 +351,6 @@ onUnmounted(() => {
   z-index: 2;
 }
 
-/* Underline - HIDDEN by default */
 .link-hover {
   position: absolute;
   bottom: 0;
@@ -356,28 +358,25 @@ onUnmounted(() => {
   width: 100%;
   height: 2px;
   background: linear-gradient(90deg, #667eea, #764ba2);
-  transform: translateX(-100%); /* Start hidden on left */
+  transform: translateX(-100%);
   transition: transform 0.3s ease;
-  opacity: 0; /* Start invisible */
+  opacity: 0;
 }
 
-/* Hover effect - underline appears ONLY on hover */
 .nav-link:hover .link-hover {
-  transform: translateX(0); /* Slide in from left */
-  opacity: 1; /* Become visible */
+  transform: translateX(0);
+  opacity: 1;
 }
 
 .nav-link:hover {
   color: #1e293b;
 }
 
-/* Active state - NO underline by default, just color change */
 .nav-link.active {
   color: #667eea;
   font-weight: 600;
 }
 
-/* Active state - show underline ONLY on hover */
 .nav-link.active:hover .link-hover {
   transform: translateX(0);
   opacity: 1;
@@ -478,14 +477,8 @@ onUnmounted(() => {
 }
 
 @keyframes dropdownSlide {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .dropdown-item {
@@ -571,13 +564,14 @@ onUnmounted(() => {
   to { opacity: 1; }
 }
 
-/* ===== MOBILE SIDEBAR (SMALL SIZE) ===== */
+/* ===== MOBILE SIDEBAR ===== */
 .mobile-sidebar {
   position: fixed;
   top: 0;
   right: 0;
-  width: 280px; /* FIXED: Small width, not full page */
-  height: 100vh;
+  width: 280px;
+  height: 100vh; /* Fallback */
+  height: 100dvh; /* Dynamic height for mobile address bar */
   background: white;
   z-index: 999;
   transform: translateX(100%);
@@ -591,12 +585,14 @@ onUnmounted(() => {
   transform: translateX(0);
 }
 
+/* This flex layout pushes the auth button to the bottom but ensures it doesn't overflow */
 .sidebar-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow-y: auto; /* Allows scrolling if content is too tall */
   padding: 24px;
+  padding-bottom: 32px; /* Safe area at the bottom */
 }
 
 /* Sidebar Header */
@@ -604,9 +600,10 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32px;
-  padding-bottom: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0; /* Prevents header from squishing */
 }
 
 .sidebar-close {
@@ -632,7 +629,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 32px;
+  flex-shrink: 0;
 }
 
 .sidebar-link {
@@ -667,9 +664,15 @@ onUnmounted(() => {
 
 /* Sidebar Auth */
 .sidebar-auth {
-  margin-top: auto;
+  margin-top: auto; /* Pushes this to the bottom of the flex container */
   padding-top: 24px;
-  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0; /* Prevents the button from being squished */
+}
+
+.sidebar-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .sidebar-login-btn {
@@ -678,14 +681,15 @@ onUnmounted(() => {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 14px;
+  padding: 16px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   text-decoration: none;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: transform 0.2s ease;
+  min-height: 52px;
 }
 
 .sidebar-login-btn:hover {
@@ -693,8 +697,8 @@ onUnmounted(() => {
 }
 
 .sidebar-login-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Sidebar User Info */
@@ -702,7 +706,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .user-avatar-mobile {
@@ -807,20 +811,19 @@ onUnmounted(() => {
     font-size: 18px;
   }
   
-  /* Mobile sidebar width for tablets */
   .mobile-sidebar {
-    width: 260px;
+    width: 280px;
   }
 }
 
 @media (max-width: 480px) {
-  /* Mobile sidebar width for phones */
   .mobile-sidebar {
-    width: 260px;
+    width: 280px;
   }
   
   .sidebar-content {
     padding: 20px;
+    padding-bottom: 32px;
   }
   
   .sidebar-link {
@@ -833,7 +836,6 @@ onUnmounted(() => {
   }
 }
 
-/* For very small screens, make sidebar even narrower */
 @media (max-width: 360px) {
   .mobile-sidebar {
     width: 240px;

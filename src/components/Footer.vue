@@ -2,36 +2,7 @@
 <template>
   <footer class="footer">
     <div class="container">
-      <!-- Brand + Contact (stacked on mobile) -->
-      <div class="brand-section">
-        <div class="brand-header">
-          <span class="logo-icon">∞</span>
-          <div class="brand-text">
-            <h2 class="brand-name">Infinity-Booking</h2>
-            <p class="brand-tagline">Smart booking for every service professional</p>
-          </div>
-        </div>
-
-        <div class="contact-info">
-          <a href="tel:+251900000000" class="contact-item">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
-            </svg>
-            <span>+251 90 000 000</span>
-          </a>
-          <a href="mailto:hello@infinitybooking.com" class="contact-item">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-            <span>hello@infinitybooking.com</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Divider -->
-      <div class="divider"></div>
-
-      <!-- Links: 4 columns on desktop, 2 on tablet, 1 on mobile -->
+      <!-- Links Section -->
       <div class="links-section">
         <div class="link-column">
           <h3 class="column-title">Product</h3>
@@ -104,86 +75,11 @@ const currentYear = new Date().getFullYear()
   padding: 0 1.25rem;
 }
 
-/* === Brand Section === */
-.brand-section {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.brand-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 1rem;
-}
-
-.logo-icon {
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.brand-name {
-  font-size: 1.375rem;
-  font-weight: 700;
-  margin: 0;
-  background: linear-gradient(135deg, #a5b4fc, #c7d2fe);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.brand-tagline {
-  color: #94a3b8;
-  font-size: 0.875rem;
-  margin: 0;
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.875rem;
-  padding: 0.375rem;
-  border-radius: 6px;
-  transition: background 0.2s;
-  width: fit-content;
-  margin: 0 auto;
-}
-
-.contact-item:hover {
-  background: rgba(79, 70, 229, 0.15);
-  color: #f1f5f9;
-}
-
-.contact-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
 /* === Divider === */
 .divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.06);
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
 }
 
 /* === Links Section === */
@@ -206,14 +102,14 @@ const currentYear = new Date().getFullYear()
   color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .footer-link {
   color: #e2e8f0;
   text-decoration: none;
   font-size: 0.875rem;
-  padding: 0.25rem 0;
+  padding: 0.375rem 0; /* Slightly larger tap area on mobile */
   transition: color 0.2s;
   line-height: 1.4;
 }
@@ -254,8 +150,8 @@ const currentYear = new Date().getFullYear()
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   background: rgba(30, 41, 59, 0.6);
   border-radius: 6px;
   color: #cbd5e1;
@@ -268,54 +164,49 @@ const currentYear = new Date().getFullYear()
 }
 
 .social-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
-/* === Responsive === */
+/* ========================================= */
+/* === RESPONSIVE (MOBILE & TABLET) === */
+/* ========================================= */
+
 @media (max-width: 900px) {
   .links-section {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* 2 Columns on Tablet */
+    gap: 2rem 1rem;
   }
 }
 
 @media (max-width: 550px) {
+  /* Keep 2 columns on mobile instead of 1 */
   .links-section {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1.5rem 1rem;
   }
 
   .link-column {
-    width: 100%;
-    align-items: center;
+    align-items: flex-start; /* Aligns links to the left */
   }
 
   .footer-link {
-    text-align: center;
+    text-align: left;
     width: 100%;
+    padding: 0.4rem 0;
   }
 
-  .brand-header {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .logo-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.5rem;
-  }
-
-  .brand-name {
-    font-size: 1.5rem;
+  .column-title {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
   }
 
   .footer {
-    padding: 1.5rem 0 1rem;
+    padding: 2rem 0 1.5rem;
   }
 
   .divider {
-    margin: 1rem 0;
+    margin: 1.25rem 0;
   }
 }
 </style>
